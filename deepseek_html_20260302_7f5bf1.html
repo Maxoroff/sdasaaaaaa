@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wexside · Личный кабинет (полный дизайн)</title>
+  <!-- IBM CP437 8x8 (через VGA) + Lazur для разнообразия, но основной пиксельный -->
+  <link href="https://fonts.cdnfonts.com/css/ibm-vga-8x16-2" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0e1623; /* глубокий тёмный фон как на скринах */
+      font-family: 'IBM VGA 8x16', 'IBM CP437 8x8', 'Courier New', monospace;
+      padding: 2rem 1.5rem;
+      color: #e0f0ff;
+      image-rendering: pixelated;
+    }
+
+    /* общий контейнер */
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    /* === верхний колонтитул (как на первом скрине) === */
+    .top-header {
+      background: #1b2635;
+      border: 3px solid #4f7c9c;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 0 0 2px #0e1a28, 0 6px 0 #0a121c;
+    }
+
+    .top-header h1 {
+      font-size: 2.2rem;
+      font-weight: normal;
+      color: #b3e4ff;
+      text-shadow: 3px 3px 0 #1f4b6e;
+      letter-spacing: 1px;
+    }
+
+    .top-header .user-badge {
+      display: flex;
+      gap: 2rem;
+      font-size: 1.4rem;
+      background: #233450;
+      padding: 0.6rem 2rem;
+      border: 2px solid #5885a6;
+    }
+
+    /* === основной макет: личные данные + боковая панель (первый скрин) === */
+    .main-panel {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 2rem;
+      background: #121d2b;
+      border: 3px solid #365f7e;
+      padding: 2rem;
+      box-shadow: inset 0 0 0 2px #05121e, 0 8px 0 #0a141f;
+    }
+
+    /* левая часть — личные данные (как на первом фото) */
+    .profile-data {
+      background: #0b1725;
+      border: 2px solid #2f5570;
+      padding: 1.8rem;
+    }
+
+    .profile-data h2 {
+      font-size: 2.2rem;
+      font-weight: normal;
+      border-bottom: 3px dashed #5282a3;
+      padding-bottom: 0.5rem;
+      margin-bottom: 1.5rem;
+      color: #c0e4ff;
+      text-shadow: 2px 2px 0 #123a55;
+    }
+
+    .profile-data h3 {
+      font-size: 1.6rem;
+      margin: 1.5rem 0 0.8rem;
+      color: #aad4ff;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.8rem 1.5rem;
+      font-size: 1.3rem;
+      background: #10212f;
+      padding: 1.2rem;
+      border: 2px solid #2b5170;
+    }
+
+    .info-grid .label {
+      color: #86b3d1;
+      text-shadow: 1px 1px 0 #002244;
+    }
+
+    .info-grid .value {
+      color: #f0f9ff;
+      font-weight: bold;
+    }
+
+    .friends-row {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      background: #1a2b3c;
+      padding: 0.8rem 1.5rem;
+      border: 2px solid #35638f;
+      margin: 1.2rem 0;
+    }
+
+    /* правая часть — статус, подписки, кнопки */
+    .account-sidebar {
+      background: #0f1c2b;
+      border: 2px solid #345f81;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .side-btn {
+      background: #1d3245;
+      border: 3px solid #467a9e;
+      padding: 0.9rem 1.8rem;
+      font-size: 1.6rem;
+      color: #cbe9ff;
+      text-transform: uppercase;
+      text-align: left;
+      text-decoration: none;
+      display: block;
+      box-shadow: inset -2px -2px 0 #0a1c2c, 0 4px 0 #08202d;
+      transition: 0.1s;
+      cursor: default;
+    }
+
+    .side-btn.small {
+      font-size: 1.3rem;
+      padding: 0.6rem 1.2rem;
+    }
+
+    .active-sub {
+      background: #143445;
+      border: 2px solid #2f7aa0;
+      padding: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .sub-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.3rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #2f6080;
+    }
+
+    /* === категории товаров (второй-пятый скрин) === */
+    .categories-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      background: #0f1b27;
+      border: 3px solid #37607d;
+      padding: 2rem 2rem;
+      justify-content: space-between;
+      box-shadow: inset 0 0 0 2px #02101d;
+    }
+
+    .cat-item {
+      background: #17293b;
+      border: 2px solid #4f80a0;
+      padding: 1rem 3rem;
+      font-size: 2rem;
+      text-align: center;
+      min-width: 160px;
+      box-shadow: 0 5px 0 #0b1b2a;
+    }
+
+    .cat-item small {
+      display: block;
+      font-size: 1rem;
+      color: #aacbee;
+    }
+
+    /* === секция подписок (третий скрин: 1.16.5 Wexside) === */
+    .subscription-section {
+      background: #11212f;
+      border: 3px solid #346384;
+      padding: 2rem;
+    }
+
+    .section-header {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      color: #b1dcff;
+      text-transform: uppercase;
+      border-left: 8px solid #578bb3;
+      padding-left: 1.2rem;
+    }
+
+    .sub-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .sub-card {
+      background: #102433;
+      border: 3px solid #30628b;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      box-shadow: inset -2px -2px 0 #021625, 0 6px 0 #08212f;
+    }
+
+    .sub-card .version {
+      font-size: 2rem;
+      color: #9fd3ff;
+    }
+
+    .sub-card .name {
+      font-size: 1.6rem;
+      color: #b3e0ff;
+    }
+
+    .sub-card .duration {
+      font-size: 1.5rem;
+      margin: 0.8rem 0;
+      background: #1d3e58;
+      padding: 0.2rem;
+    }
+
+    .sub-card .price {
+      font-size: 2.2rem;
+      color: #ffe484;
+      text-shadow: 2px 2px 0 #523f00;
+    }
+
+    .sub-card button {
+      background: #2f5373;
+      border: 3px solid #6da1cc;
+      color: white;
+      font-family: inherit;
+      font-size: 1.5rem;
+      padding: 0.5rem 2rem;
+      margin-top: 1rem;
+      box-shadow: 0 4px 0 #143142;
+      cursor: default;
+    }
+
+    /* === наборы / категории (четвертый скрин) === */
+    .sets-section {
+      background: #0f1d2b;
+      border: 3px solid #2f6385;
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+
+    .sets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .set-item {
+      background: #10293b;
+      border: 3px solid #386e96;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .set-title {
+      font-size: 2rem;
+      color: #cfecff;
+    }
+
+    .set-price {
+      font-size: 2.2rem;
+      color: #fdd886;
+    }
+
+    .set-note {
+      font-size: 1.2rem;
+      color: #91bad5;
+    }
+
+    /* === префиксы (пятый скрин) — таблица/сетка === */
+    .prefixes-section {
+      background: #102433;
+      border: 3px solid #3c6f94;
+      padding: 2rem;
+      margin-top: 1rem;
+    }
+
+    .prefix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 2px solid #467eac;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prefix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem 2rem;
+    }
+
+    .prefix-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #183a4f;
+      padding: 0.6rem 1rem;
+      border: 2px solid #2b6a91;
+      font-size: 1.3rem;
+    }
+
+    .prefix-name {
+      color: #ffe3a3;
+    }
+
+    .prefix-buy {
+      background: #2c5c81;
+      border: 2px solid #80b5da;
+      padding: 0.2rem 1.2rem;
+      font-size: 1.2rem;
+      color: white;
+    }
+
+    .special-note {
+      color: #aad4ff;
+      background: #15384e;
+      padding: 0.3rem 1rem;
+      margin: 0.8rem 0;
+      border-left: 8px solid #749ebf;
+    }
+
+    /* === футер / возврат и т.п. === */
+    .back-link {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      background: #1c3850;
+      padding: 0.5rem 2rem;
+      border: 2px solid #5b8eb0;
+    }
+
+    hr {
+      border: 2px solid #2b5575;
+      margin: 1rem 0;
+    }
+
+    /* pixel-точность */
+    .value, .label, .side-btn, h1, h2, h3 {
+      font-weight: normal;
+    }
+
+    @media (max-width: 900px) {
+      .main-panel { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+
+    <!-- хедер как на первом скрине: личный кабинет + maybe ник -->
+    <div class="top-header">
+      <h1># Личный кабинет</h1>
+      <div class="user-badge">
+        <span>Maxooff</span>
+        <span>ID: 123079</span>
+      </div>
+    </div>
+
+    <!-- основной блок: личные данные + боковая панель (1 скрин) -->
+    <div class="main-panel">
+      <!-- левая часть (личные данные, друзья, промокоды...) -->
+      <div class="profile-data">
+        <h2>Личные данные</h2>
+        <div class="info-grid">
+          <span class="label">Нижний Пароль:</span><span class="value">Maxooff</span>
+          <span class="label">Почта:</span><span class="value">Maxooff123@gmail.com</span>
+          <span class="label">Промокод:</span><span class="value">(активирован 0 раз) — отсутствует</span>
+          <span class="label">Оперативная память:</span><span class="value">2556 MB</span>
+          <span class="label">ID:</span><span class="value">123079</span>
+          <span class="label">Группа:</span><span class="value">Пользователь</span>
+          <span class="label">Количество запусков:</span><span class="value">6</span>
+          <span class="label">Забавен?</span><span class="value">Нет</span>
+          <span class="label">Последний запуск:</span><span class="value">2026-01-17 11:06:52</span>
+        </div>
+        <div class="friends-row">
+          <span>👥 Список друзей (3 онлайн)</span>
+          <span>🎲 Испытать удачу</span>
+        </div>
+        <h3>Личные данные (видны только вам)</h3>
+        <div style="background:#112a3b; padding:0.8rem; border:2px solid #2c6282;">
+          <div>Нижний Пароль: Maxooff</div>
+          <div>Maxooff123@gmail.com</div>
+        </div>
+        <div style="margin-top:1rem; background:#102f44; padding:1rem;">
+          <span>📢 IRC префиксы — только для Beta X</span>
+        </div>
+      </div>
+
+      <!-- правая часть: активировать ключ, скачать, выход, подписки и т.д. -->
+      <div class="account-sidebar">
+        <div class="sidebar-buttons">
+          <div class="side-btn">🔑 Активировать ключ</div>
+          <div class="side-btn">⬇ Скачать лаунчер</div>
+          <div class="side-btn">🚪 Выйти</div>
+        </div>
+        <div class="active-sub">
+          <div style="font-size:1.5rem;">Активные подписки</div>
+          <div class="sub-line"><span>1.16.5 - навсегда</span><span>✔</span></div>
+          <div class="sub-line"><span>Доступно для покупки</span><span>1.16.5 Beta</span></div>
+          <div style="margin-top:1rem; background:#193e59; padding:0.5rem; text-align:center;">[ Докупить продукты ]</div>
+        </div>
+        <!-- маленький блок из второго скрина "Покупка, о которой не пожалеете" -->
+        <div style="border:2px solid #39759b; padding:1rem; background:#102c3e; margin-top:1rem;">
+          <div style="font-size:1.4rem;">🔥 Покупка, о которой не пожалеете.</div>
+          <div style="font-size:1.2rem;">Максимальная производительность и гибкость.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- категории (второй скрин) 1.16.5 / Наборы / Wexside / Префиксы / Wexside -->
+    <div class="categories-row">
+      <div class="cat-item">1.16.5 <small>Подробнее</small></div>
+      <div class="cat-item">Наборы <small>Подробнее</small></div>
+      <div class="cat-item">Wexside <small>Подробнее</small></div>
+      <div class="cat-item">Префиксы <small>Подробнее</small></div>
+      <div class="cat-item">Wexside <small>Подробнее</small></div>
+    </div>
+
+    <!-- секция "Возможность приобрести подписку на лучший клиент!" (третий скрин) -->
+    <div class="subscription-section">
+      <div class="section-header">✨ Возможность приобрести подписку на лучший клиент! ✨</div>
+      <div class="sub-cards">
+        <div class="sub-card"><span class="version">1.16.5</span><span class="name">Wexside</span><div class="duration">1 Месяц</div><div class="price">444₽</div><button>Купить</button></div>
+        <div class="sub-card"><span class="version">1.16.5</span><span class="name">Wexside</span><div class="duration">3 Месяца</div><div class="price">599₽</div><button>Купить</button></div>
+        <div class="sub-card"><span class="version">1.16.5</span><span class="name">Wexside</span><div class="duration">Навсегда</div><div class="price">799₽</div><button>Купить</button></div>
+        <div class="sub-card"><span class="version">1.16.5</span><span class="name">Wexside</span><div class="duration">Докупить до BETA</div><div class="price">949₽</div><button>Купить</button></div>
+        <div class="sub-card"><span class="version">1.16.5</span><span class="name">Wexside</span><div class="duration">Купить</div><div class="price">949₽</div><button>Купить</button></div>
+      </div>
+    </div>
+
+    <!-- Категории / Наборы (четвертый скрин) с кнопкой назад -->
+    <div style="background:#0b1d2b; border:3px solid #316185; padding:1.8rem;">
+      <div class="back-link">← Категории / Наборы (Вернуться назад)</div>
+      <div class="section-header">Возможность приобрести наборы!</div>
+      <div class="sets-grid">
+        <div class="set-item"><span class="set-title">Наборы 1299₽</span><span>Wexside</span><button style="background:#2f5982; border:2px solid #6c9fcb; padding:0.4rem;">Купить</button></div>
+        <div class="set-item"><span class="set-title">Наборы 1299₽</span><span>Wexside</span><button>Купить</button></div>
+        <div class="set-item"><span class="set-title">Наборы 12999₽</span><span>Wexside</span><button>Купить</button></div>
+        <div class="set-item"><span class="set-title">Наборы 1299₽</span><span>Wexside akhrnedx HUNT</span><button>Купить</button></div>
+        <div class="set-item"><span class="set-title">Наборы 1299₽</span><span>Wexside</span><button>Купить</button></div>
+      </div>
+    </div>
+
+    <!-- Персонализация и префиксы (пятый скрин) + куча префиксов по 89₽ -->
+    <div class="prefixes-section">
+      <div class="prefix-header">
+        <span style="font-size:2rem;">🏷 Категории / Персонализация и префиксы</span>
+        <span class="back-link" style="font-size:1.2rem;">Вернуться назад</span>
+      </div>
+      <div class="section-header">Почувствуй удовольствие от игры. Префиксы</div>
+      <!-- первая партия префиксов (с ценами) -->
+      <div class="prefix-grid">
+        <div class="prefix-row"><span class="prefix-name">#ОПГ ФЛЮГЕРА</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">БроЯшечки?</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">БОБИКИ ПЕНЯТ 42</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">&lt;3</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">ГРА ГРА БУ</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">GUCCI</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">ПЗДЦ..</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">Я ТОП ВЫ БОТЫ</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">ПЕЛЬМЕНЬ</span><span class="prefix-buy">89₽</span></div>
+        <div class="prefix-row"><span class="prefix-name">ЧИКЕНБУРГЕР</span><span class="prefix-buy">89₽</span></div>
+      </div>
+      <!-- вторая часть — особые префиксы без цены (рокер, банда и т.д.) -->
+      <div class="special-note">⚡ Эксклюзивные (рокер, банда, король...)</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px,1fr)); gap:0.5rem;">
+        <span>АКАДЕМИКИ &lt;3 рокер</span>
+        <span>БАНДА СВОМПА А ШО?</span>
+        <span>КОРОЛЬ ФАНТАЙМА</span>
+        <span>ЛУНТИК ^^</span>
+        <span>DINOZAWRR ЛУЧШИЙ НА РИЛИКЕ</span>
+        <span>ЯЩЕР АБСОЛЮТНЫЙ</span>
+      </div>
+      <!-- маленькая кнопка покупки из пятого скрина "Купить за 89₽" уже выше -->
+    </div>
+
+    <!-- дополнительный блок: повторение нижней фразы "IRC префиксы — только для Beta X" -->
+    <div style="background:#102837; border:3px solid #2a6288; padding:1rem; display:flex; justify-content:space-between;">
+      <span>IRC префиксы — только для Beta X</span>
+      <span style="background:#1f4c6e; padding:0.3rem 2rem;">Выйти</span>
+    </div>
+
+    <!-- приписка что дизайн собран со всех скринов -->
+    <div style="border:2px dashed #437a9e; padding:0.8rem; text-align:center; background:#0d1c29;">
+      ⚡ Личный кабинет / Wexside — все элементы с предоставленных изображений ⚡
+    </div>
+  </div>
+</body>
+</html>
